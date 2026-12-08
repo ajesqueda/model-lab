@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" role="img" aria-label="Training loss falls with every degree and would pick degree 12; validation loss turns back up and picks degree 4">
+<style>  .t { font: 600 15px -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; fill: #1d1d1f; }
+  .s { font: 400 12px -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; fill: #6e6e73; }
+  .m { font: 500 12px ui-monospace, 'SF Mono', Menlo, Consolas, monospace; fill: #6e6e73; }
+  .ax { font: 400 11px -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; fill: #6e6e73; }
+  .draw { stroke-dasharray: 1; stroke-dashoffset: 1;
+          animation: draw 1.4s ease-out forwards; }
+  .fade { opacity: 0; animation: show .6s ease-out forwards; }
+  .pop { opacity: 0; transform-box: fill-box; transform-origin: center;
+         animation: pop .45s cubic-bezier(.3,1.5,.5,1) forwards; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @keyframes show { to { opacity: 1; } }
+  @keyframes pop { from { opacity: 0; transform: scale(.6); }
+                   to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; opacity: 1 !important; transform: none !important; } .draw { stroke-dashoffset: 0 !important; } }</style>
+<rect width="1200" height="420" rx="16" fill="#fbfbfd"/>
+<clipPath id="cs"><rect x="110" y="90" width="1000" height="250"/></clipPath>
+<text class="t" x="40" y="48" style="font-size:22px">Never choose with training loss</text>
+<text class="s" x="40" y="72" style="font-size:14px">Polynomials of degree 0–12 on the same split. Training loss only ever falls; validation loss turns back up.</text>
+<line x1="110" y1="340" x2="1110" y2="340" stroke="#c7c7cc"/>
+<text class="ax" x="110.0" y="358" text-anchor="middle">0</text>
+<text class="ax" x="193.3" y="358" text-anchor="middle">1</text>
+<text class="ax" x="276.7" y="358" text-anchor="middle">2</text>
+<text class="ax" x="360.0" y="358" text-anchor="middle">3</text>
+<text class="ax" x="443.3" y="358" text-anchor="middle">4</text>
+<text class="ax" x="526.7" y="358" text-anchor="middle">5</text>
+<text class="ax" x="610.0" y="358" text-anchor="middle">6</text>
+<text class="ax" x="693.3" y="358" text-anchor="middle">7</text>
+<text class="ax" x="776.7" y="358" text-anchor="middle">8</text>
+<text class="ax" x="860.0" y="358" text-anchor="middle">9</text>
+<text class="ax" x="943.3" y="358" text-anchor="middle">10</text>
+<text class="ax" x="1026.7" y="358" text-anchor="middle">11</text>
+<text class="ax" x="1110.0" y="358" text-anchor="middle">12</text>
+<line x1="110" x2="1110" y1="318.4" y2="318.4" stroke="#f0f0f3"/><text class="ax" x="102" y="322.4" text-anchor="end">0.2</text>
+<line x1="110" x2="1110" y1="273.6" y2="273.6" stroke="#f0f0f3"/><text class="ax" x="102" y="277.6" text-anchor="end">0.5</text>
+<line x1="110" x2="1110" y1="239.7" y2="239.7" stroke="#f0f0f3"/><text class="ax" x="102" y="243.7" text-anchor="end">1</text>
+<line x1="110" x2="1110" y1="205.9" y2="205.9" stroke="#f0f0f3"/><text class="ax" x="102" y="209.9" text-anchor="end">2</text>
+<line x1="110" x2="1110" y1="161.1" y2="161.1" stroke="#f0f0f3"/><text class="ax" x="102" y="165.1" text-anchor="end">5</text>
+<line x1="110" x2="1110" y1="127.2" y2="127.2" stroke="#f0f0f3"/><text class="ax" x="102" y="131.2" text-anchor="end">10</text>
+<line x1="110" x2="1110" y1="93.4" y2="93.4" stroke="#f0f0f3"/><text class="ax" x="102" y="97.4" text-anchor="end">20</text>
+<text class="ax" x="610.0" y="390" text-anchor="middle">polynomial degree (more flexible →)</text><text class="ax" x="40" y="215.0" transform="rotate(-90 40 215.0)" text-anchor="middle">MSE (log scale)</text>
+<path class="draw" pathLength="1" d="M110.0,109.4L193.3,166.4L276.7,314.8L360.0,314.8L443.3,315.6L526.7,316.4L610.0,317.1L693.3,317.1L776.7,322.0L860.0,322.4L943.3,322.8L1026.7,322.9L1110.0,323.1" fill="none" stroke="#0071e3" stroke-width="3" clip-path="url(#cs)" style="animation-delay:0.30s"/>
+<path class="draw" pathLength="1" d="M110.0,106.9L193.3,178.8L276.7,320.0L360.0,320.0L443.3,321.4L526.7,321.4L610.0,316.7L693.3,316.6L776.7,303.8L860.0,304.0L943.3,303.4L1026.7,304.0L1110.0,302.6" fill="none" stroke="#e8710a" stroke-width="3" clip-path="url(#cs)" style="animation-delay:0.60s"/>
+<g class="pop" style="animation-delay:0.30s"><circle cx="110.0" cy="109.4" r="4" fill="#0071e3"/><circle cx="110.0" cy="106.9" r="4" fill="#e8710a"/></g>
+<g class="pop" style="animation-delay:0.40s"><circle cx="193.3" cy="166.4" r="4" fill="#0071e3"/><circle cx="193.3" cy="178.8" r="4" fill="#e8710a"/></g>
+<g class="pop" style="animation-delay:0.50s"><circle cx="276.7" cy="314.8" r="4" fill="#0071e3"/><circle cx="276.7" cy="320.0" r="4" fill="#e8710a"/></g>
+<g class="pop" style="animation-delay:0.60s"><circle cx="360.0" cy="314.8" r="4" fill="#0071e3"/><circle cx="360.0" cy="320.0" r="4" fill="#e8710a"/></g>
+<g class="pop" style="animation-delay:0.70s"><circle cx="443.3" cy="315.6" r="4" fill="#0071e3"/><circle cx="443.3" cy="321.4" r="4" fill="#e8710a"/></g>
+<g class="pop" style="animation-delay:0.80s"><circle cx="526.7" cy="316.4" r="4" fill="#0071e3"/><circle cx="526.7" cy="321.4" r="4" fill="#e8710a"/></g>
+<g class="pop" style="animation-delay:0.90s"><circle cx="610.0" cy="317.1" r="4" fill="#0071e3"/><circle cx="610.0" cy="316.7" r="4" fill="#e8710a"/></g>
+<g class="pop" style="animation-delay:1.00s"><circle cx="693.3" cy="317.1" r="4" fill="#0071e3"/><circle cx="693.3" cy="316.6" r="4" fill="#e8710a"/></g>
+<g class="pop" style="animation-delay:1.10s"><circle cx="776.7" cy="322.0" r="4" fill="#0071e3"/><circle cx="776.7" cy="303.8" r="4" fill="#e8710a"/></g>
+<g class="pop" style="animation-delay:1.20s"><circle cx="860.0" cy="322.4" r="4" fill="#0071e3"/><circle cx="860.0" cy="304.0" r="4" fill="#e8710a"/></g>
+<g class="pop" style="animation-delay:1.30s"><circle cx="943.3" cy="322.8" r="4" fill="#0071e3"/><circle cx="943.3" cy="303.4" r="4" fill="#e8710a"/></g>
+<g class="pop" style="animation-delay:1.40s"><circle cx="1026.7" cy="322.9" r="4" fill="#0071e3"/><circle cx="1026.7" cy="304.0" r="4" fill="#e8710a"/></g>
+<g class="pop" style="animation-delay:1.50s"><circle cx="1110.0" cy="323.1" r="4" fill="#0071e3"/><circle cx="1110.0" cy="302.6" r="4" fill="#e8710a"/></g>
+<g class="pop" style="animation-delay:2.3s"><line x1="1110.0" x2="1110.0" y1="90" y2="340" stroke="#0071e3" stroke-dasharray="5 5" stroke-width="1.6"/><text x="1102.0" y="106" text-anchor="end" style="font: 700 14px -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; fill: #0071e3">training picks 12</text></g>
+<g class="pop" style="animation-delay:2.3s"><line x1="443.3" x2="443.3" y1="90" y2="340" stroke="#e8710a" stroke-dasharray="5 5" stroke-width="1.6"/><text x="451.3" y="106" text-anchor="start" style="font: 700 14px -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; fill: #e8710a">validation picks 4</text></g>
+<text class="s" x="1110" y="408" text-anchor="end">Same demo sample and split as the app. The truth is a quadratic, so validation is right to stay low.</text>
+</svg>
