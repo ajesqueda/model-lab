@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [dev, qa, main]
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install dev dependencies
+        run: pip install -r requirements-dev.txt
+      - name: Lint (ruff)
+        run: ruff check .
+      - name: Test (pytest)
+        run: pytest
+      - name: The app starts and serves the page
+        run: |
+          python -m model_lab --no-browser --port 8123 &
+          for i in $(seq 20); do curl -sf http://127.0.0.1:8123/ >/dev/null && break; sleep 1; done
+          curl -sf http://127.0.0.1:8123/ | grep -q model-lab
+          curl -sf -X POST http://127.0.0.1:8123/api/sample -H 'Content-Type: application/json' -d '{"kind":"line"}' | grep -q truth
