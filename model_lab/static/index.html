@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>model-lab</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>model-lab</h1>
+    <p>Bring data, pick models, choose with validation, and see <em>why</em> a model under- or overfits.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- 1. Data -->
+  <section id="data">
+    <h2><span class="n">1</span> Your data</h2>
+    <div class="tabs" role="tablist">
+      <button role="tab" aria-selected="true" data-tab="sample">Generate a sample</button>
+      <button role="tab" aria-selected="false" data-tab="csv">Use a CSV</button>
+    </div>
+    <div class="tab" id="tab-sample">
+      <div class="row">
+        <label>Shape <select id="sample-kind"></select></label>
+        <label>Points <input id="sample-n" type="number" min="20" max="5000" value="120"></label>
+        <label>Noise (σ) <input id="sample-noise" type="number" min="0" step="0.1" value="0.5"></label>
+        <label>Seed <input id="sample-seed" type="number" value="7"></label>
+        <button class="primary" id="make-sample">Generate</button>
+      </div>
+      <p class="hint">A known true curve plus noise, so the app can measure bias and variance exactly.</p>
+    </div>
+    <div class="tab" id="tab-csv" hidden>
+      <div class="row">
+        <label class="file">CSV file <input id="csv-file" type="file" accept=".csv,.txt,.tsv"></label>
+        <span class="or">or paste it:</span>
+      </div>
+      <textarea id="csv-text" rows="5" placeholder="hours,score&#10;1,52&#10;2,58&#10;…"></textarea>
+      <div class="row">
+        <button id="parse-csv">Read columns</button>
+        <label>x (input) <select id="col-x" disabled></select></label>
+        <label>y (target) <select id="col-y" disabled></select></label>
+        <button class="primary" id="use-columns" disabled>Use these columns</button>
+      </div>
+      <p class="hint">Needs a header row and at least 20 complete rows. Nothing leaves your machine.</p>
+    </div>
+    <p class="error" id="data-error" hidden></p>
+  </section>
+
+  <!-- 2. Summary -->
+  <section id="summary" hidden>
+    <h2><span class="n">2</span> What the data looks like</h2>
+    <div class="cards" id="summary-cards"></div>
+    <svg id="scatter" class="chart" viewBox="0 0 760 340" role="img" aria-label="Scatter plot of the data"></svg>
+  </section>
+
+  <!-- 3. Models -->
+  <section id="models" hidden>
+    <h2><span class="n">3</span> Pick models to compare</h2>
+    <div class="model-list">
+      <label class="model"><input type="checkbox" data-kind="mean" aria-label="Mean only" checked> <b>Mean only</b> <span>the baseline: predict the average</span></label>
+      <label class="model"><input type="checkbox" data-kind="linear" aria-label="Linear" checked> <b>Linear</b> <span>a straight line</span></label>
+      <label class="model"><input type="checkbox" data-kind="polynomial" aria-label="Polynomial" checked> <b>Polynomial</b>
+        <span>degree <input type="number" data-param="degree" min="0" max="12" value="3"></span></label>
+      <label class="model"><input type="checkbox" data-kind="ridge" aria-label="Ridge"> <b>Ridge</b>
+        <span>degree <input type="number" data-param="degree" min="1" max="12" value="10">
+        λ <input type="number" data-param="lam" min="0" step="0.1" value="1"></span></label>
+      <label class="model"><input type="checkbox" data-kind="knn" aria-label="k-nearest neighbours"> <b>k-nearest neighbours</b>
+        <span>k <input type="number" data-param="k" min="1" value="5"></span></label>
+    </div>
+    <div class="row">
+      <label>Split seed <input id="split-seed" type="number" value="0"></label>
+      <button class="primary" id="analyze">Fit and compare</button>
+    </div>
+    <p class="hint">Rows are shuffled and cut 60 / 20 / 20 into training, validation and test.</p>
+    <p class="error" id="model-error" hidden></p>
+  </section>
+
+  <!-- 4. Results -->
+  <section id="results" hidden>
+    <h2><span class="n">4</span> Results: choose with validation, report test once</h2>
+    <table id="results-table">
+      <thead><tr><th>Model</th><th>Training MSE</th><th>Validation MSE</th><th>Test MSE</th><th>Gap</th><th>Inspect</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <p class="hint" id="results-note"></p>
+    <h3>How flexible should it be? Polynomial degree sweep</h3>
+    <svg id="sweep" class="chart" viewBox="0 0 760 300" role="img" aria-label="Training and validation loss by polynomial degree"></svg>
+    <p class="hint" id="sweep-note"></p>
+  </section>
+
+  <!-- 5. Insight -->
+  <section id="insight" hidden>
+    <h2><span class="n">5</span> Insight: <span id="insight-title"></span></h2>
+    <div class="callout" id="diagnosis"></div>
+    <svg id="fit" class="chart" viewBox="0 0 760 360" role="img" aria-label="The fitted curve on the data"></svg>
+    <div class="legend" id="fit-legend"></div>
+    <div id="decomposition"></div>
+    <div id="coefficients"></div>
+  </section>
+
+  <!-- 6. Upload -->
+  <section id="upload" hidden>
+    <h2><span class="n">6</span> Bring your own model</h2>
+    <p>Upload a <b>.json</b> formula or an <b>.onnx</b> model. It's scored on the same split as the
+      models above. Pickle, joblib and .py files are refused: loading them would run whatever code is inside.</p>
+    <details>
+      <summary>File formats</summary>
+      <pre>{"type": "polynomial", "coefficients": [1.0, -2.0, 0.5]}   ← c0 + c1·x + c2·x²
+{"type": "linear", "intercept": 2.0, "slope": 1.5}
+
+ONNX: one float input of shape [N, 1] (or [N]) and one number out per row.
+scikit-learn → skl2onnx · PyTorch → torch.onnx.export</pre>
+    </details>
+    <div class="row">
+      <label class="file">Model file <input id="model-file" type="file" accept=".json,.onnx"></label>
+      <button class="primary" id="score-upload" disabled>Score it</button>
+    </div>
+    <div id="upload-result"></div>
+    <p class="error" id="upload-error" hidden></p>
+  </section>
+</main>
+
+<footer class="wrap">model-lab · runs on your machine · open source (MIT)</footer>
+<script src="/static/app.js"></script>
+</body>
+</html>
